@@ -15,6 +15,12 @@ A Python CLI that helps candidates prepare for job applications. It uses structu
 | Interview Questions | Generate role-specific technical and behavioral interview questions. |
 | Job Search and Skill Matching | Fetch one page of listings via JSearch and calculate skill coverage for eligible listings among the first three returned, using extracted job requirements. |
 
+## Verification Scope
+
+Interview Questions Generation, CV Analysis, and Cover Letter Generation have been executed live in Docker using synthetic sample data. Those individual runs exercised the Supervisor workflow and the corresponding specialized workers.
+
+Job Search has offline tests for API response handling and skill matching. Successful live job retrieval remains unconfirmed. Combined multi-worker execution within a single live Supervisor graph remains unverified.
+
 ## System Architecture
 
 ```mermaid
@@ -203,6 +209,22 @@ The offline suite uses synthetic fixtures and test doubles. Install `requirement
 ## Development Utilities
 
 [`scripts/`](scripts/) contains optional smoke-test and diagnostic entry points. Some scripts contact external providers when run. Use `main.py` for normal CLI usage.
+
+## Limitations
+
+- **External providers:** Service execution depends on Groq or JSearch, according to the selected service. Provider rate limits may affect request availability and execution frequency.
+- **Model variability and human review:** Generated content can vary between runs. Review CV recommendations, interview questions, and cover letters before professional use.
+- **Job retrieval:** Results depend on JSearch availability, valid credentials, and the listings returned for the query.
+- **Multi-agent routing:** The Supervisor uses an LLM to select specialized workers. Combined multi-worker live execution remains unverified.
+
+## Future Improvements
+
+- Develop a web-based user interface.
+- Improve execution monitoring and observability.
+- Introduce automated output-quality evaluation.
+- Measure and evaluate combined multi-service execution.
+- Enhance job matching through semantic similarity.
+- Improve error handling and structured execution reporting.
 
 ## License
 
