@@ -1,0 +1,19 @@
+{
+  "services": [
+    "job_search"
+  ],
+  "target_role": "Junior AI Engineer",
+  "profile": {
+    "source": "manual",
+    "skills": [
+      "Python",
+      "SQL",
+      "Scikit-learn"
+    ]
+  },
+  "job_search_criteria": {
+    "experience_level": "entry",
+    "work_mode": "remote",
+    "max_results": 3
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "services": [
+    "cover_letter"
+  ],
+  "target_role": "Junior AI Engineer",
+  "experience_level": "entry",
+  "profile": {
+    "source": "manual",
+    "full_name": "Orin Fixturebrook",
+    "skills": [
+      "Python",
+      "Pandas",
+      "Scikit-learn",
+      "SQL"
+    ],
+    "experience": [
+      {
+        "job_title": "Machine Learning Intern",
+        "company": "Fictional Aster Circuit Workshop",
+        "employment_type": "internship",
+        "responsibilities": [
+          "Prepared synthetic datasets for classification experiments.",
+          "Documented evaluation results and reviewed misclassified examples."
+        ]
+      }
+    ]
+  },
+  "target_job": {
+    "title": "Junior AI Engineer",
+    "company": "Fictional Sable Signal Lab",
+    "description": "Build baseline classification models using Python and Scikit-learn. Prepare datasets, document evaluation metrics, investigate model errors, and review changes with a mentor."
+  }
+}

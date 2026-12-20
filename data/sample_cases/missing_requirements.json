@@ -1,0 +1,18 @@
+{
+  "services": [
+    "job_search"
+  ],
+  "profile": {
+    "source": "manual",
+    "skills": [
+      "Python",
+      "SQL",
+      "Scikit-learn"
+    ]
+  },
+  "job_search_criteria": {
+    "experience_level": "entry",
+    "work_mode": "remote",
+    "max_results": 3
+  }
+}

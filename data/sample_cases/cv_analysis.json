@@ -1,0 +1,43 @@
+{
+  "services": [
+    "cv_analysis"
+  ],
+  "profile": {
+    "source": "manual",
+    "full_name": "Nera Samplevale",
+    "summary": "Entry-level developer who builds small Python data pipelines and documents data quality checks.",
+    "skills": [
+      "Python",
+      "SQL",
+      "Pandas",
+      "pytest"
+    ],
+    "experience": [
+      {
+        "job_title": "Data Engineering Intern",
+        "company": "Fictional Quartz Ledger Studio",
+        "employment_type": "internship",
+        "start_date": "2025-06",
+        "end_date": "2025-08",
+        "responsibilities": [
+          "Checked synthetic inventory records for missing values and duplicate identifiers.",
+          "Added tests for a CSV import workflow."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Synthetic Inventory Quality Report",
+        "description": "Built a small report showing validation failures in generated inventory records.",
+        "technologies": [
+          "Python",
+          "Pandas"
+        ]
+      }
+    ]
+  },
+  "target_job": {
+    "title": "Junior Data Engineer",
+    "description": "Build Python data imports, use SQL to inspect records, and write tests for validation and error handling."
+  }
+}

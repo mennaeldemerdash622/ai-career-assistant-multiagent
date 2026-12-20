@@ -1,0 +1,17 @@
+{
+  "services": [
+    "interview_questions"
+  ],
+  "target_role": "Junior Model Evaluation Assistant",
+  "experience_level": "entry",
+  "profile": {
+    "source": "manual",
+    "full_name": "Tavi Demoridge",
+    "skills": [
+      "Python",
+      "Scikit-learn",
+      "Model Evaluation",
+      "Git"
+    ]
+  }
+}
