@@ -18,7 +18,7 @@ A Python CLI that analyzes candidate profiles against job requirements, drafts c
 ## System Architecture
 
 ```mermaid
-flowchart TD
+graph TD
     CLI["CLI · main.py"] --> ORCH["Career workflow · workflow.py"]
     CLI --> SET["Settings and provider setup · infra"]
     SET --> GROQ["Groq chat model"]
@@ -61,8 +61,11 @@ flowchart TD
 ## Workflow
 
 ```mermaid
-flowchart LR
-    IN["Input"] --> VALID["Validation"] --> READY["Readiness"] --> RUN["Workflow"] --> OUT["Results"]
+graph LR
+    IN["Input"] --> VALID["Validation"]
+    VALID --> READY["Readiness"]
+    READY --> RUN["Workflow"]
+    RUN --> OUT["Results"]
     classDef dark fill:#17120F,stroke:#F28C28,color:#FFF4E5;
     classDef orange fill:#F28C28,stroke:#17120F,color:#17120F;
     classDef gold fill:#E7B84B,stroke:#17120F,color:#17120F;
@@ -108,7 +111,7 @@ python -m venv .venv
 python -m pip install -r requirements-dev.txt
 ```
 
-For a runtime-only install, use `python -m pip install -r requirements.txt`. Linux wheel availability was checked for Python 3.13 and `manylinux2014_x86_64`. Linux application execution was verified for the two cases described in [Docker](#docker).
+For a runtime-only install, use `python -m pip install -r requirements.txt`. Linux wheel availability was checked for Python 3.13 and `manylinux2014_x86_64`. See [Docker](#docker) for the Linux execution results.
 
 ## Environment Configuration
 
@@ -184,15 +187,17 @@ Configure valid environment variables before running a live case. Docker passes 
 | --- | --- |
 | `missing_requirements` | Verified. Exit code `1` with `job_search: Target role is required.`. The readiness check stops before provider initialization. |
 | `interview_questions` | Verified once. Exit code `0`, 12 questions, and workflow errors `[]`. |
-| `cover_letter` | Not verified in Docker. |
-| `cv_analysis` | Not verified in Docker. |
-| `job_search` | Not verified in Docker. |
+| `cover_letter` | Successful live execution generated a cover letter. |
+| `cv_analysis` | One live execution produced structured analysis. Another returned `Result synthesis failed.`. |
+| `job_search` | The observed run returned zero jobs and zero matches. The cause was not confirmed. |
 
 The live interview run took approximately **8.143 seconds** in one observed execution. This is a single timing observation. **Token usage: NOT MEASURED. Provider HTTP status: NOT OBSERVED. Exact request count: NOT MEASURED.** The result establishes integration for that case. Repeated-run reliability remains unverified.
 
 The verified image built successfully and was approximately **65 MB**. All **44 runtime pins** matched, and `pip check` passed. The image contained **45 Python packages**, including `pip 26.2.2` from the base image. `pytest` and `colorama` were absent.
 
-The Dockerfile uses the mutable tag `python:3.13-slim`, the base image's default user, and its supplied pip version. The verified build resolved the base image to `sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534`. Linux execution was verified only for the two Docker cases listed above.
+The Dockerfile uses the mutable tag `python:3.13-slim`, the base image's default user, and its supplied pip version. The verified build resolved the base image to `sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534`.
+
+A separate clean clone from GitHub reproduced the development install and the full offline regression suite. A fresh Linux/amd64 Docker build from that clone passed `pip check` and reproduced the expected offline readiness failure for `missing_requirements`.
 
 ## Sample Cases
 
@@ -216,29 +221,32 @@ All five inputs are synthetic JSON files in [`data/sample_cases/`](data/sample_c
 
 ## Verification Status
 
-### Verified
+### Tested Successfully
 
 | Capability | Evidence |
 | --- | --- |
 | Offline regression | 394 passed with 7 known warnings. |
-| Interview questions | Two successful live single-service executions: one through the dedicated smoke script and one through the actual CLI entry point. Live CLI integration was verified for `interview_questions`. |
-| Cover letter | One successful live single-service execution after the null-list synthesis fix. Earlier attempts included an HTTP 400 with `tool_use_failed` and a local synthesis failure after an HTTP 200 using `json_schema`. |
+| Interview questions | A successful live Docker CLI execution generated 12 questions with no workflow errors. |
+| Cover letter | A successful live Docker execution generated a cover letter. Earlier attempts included an HTTP 400 with `tool_use_failed` and a local synthesis failure after an HTTP 200 using `json_schema`. |
 | Windows installation | Clean runtime-only and development installs passed `pip check`. The development install also passed the regression suite. |
 | Runtime pins and Linux wheels | All 44 runtime dependencies are pinned and had compatible wheels for Python 3.13 and `manylinux2014_x86_64`. |
 | Docker build and dependencies | Image built on Linux/amd64, all 44 runtime pins matched, and `pip check` passed. |
-| Docker CLI | `missing_requirements` returned the expected readiness error, and one `interview_questions` run succeeded. |
+| Clean GitHub clone and rebuild | Fresh development environment, offline regression, Docker build, and offline Docker readiness check succeeded. |
+
+### Partially Tested
+
+| Capability | Observed result |
+| --- | --- |
+| Standalone CV analysis | One live Docker run produced structured output with no workflow errors. A subsequent run returned `Result synthesis failed.`. Repeated-run reliability is unverified. |
+| Job Search | The observed run returned zero jobs and zero matches. The available output did not establish the cause. Live retrieval of usable listings and subsequent skill matching remain unverified. |
 
 ### Not Yet Verified
 
 | Capability | Current status |
 | --- | --- |
-| All four services together | The four-service execution has not been measured. HTTP 429 remains a possible free-tier limitation. |
-| Live JSearch | Covered by offline mocks or stubs. |
-| Standalone live CV analysis | Pending measurement. |
-| Cover letter, CV analysis, and job search in Docker | Pending container execution. |
-| Repeated Docker reliability | Pending repeated measurements. |
-| Exact Docker token consumption | NOT MEASURED. |
-| Clean GitHub clone and rebuild | Pending verification. |
+| Multi-service live execution | A complete combined live run has not been verified. A prior four-service attempt did not complete. HTTP 429 remains a possible free-tier limitation. |
+| Repeated Docker reliability | The observed single-service runs do not establish repeatability. |
+| Exact Docker token consumption | Not measured. |
 
 `Result synthesis failed.` is the fixed error when synthesis raises an exception. The null-list fix handles explicit `null` on approved list fields. Malformed JSON, unexpected fields, and invalid types can still produce synthesis failures. Their real-world frequency is unknown. A successful individual execution is evidence of integration for that case.
 
@@ -265,5 +273,9 @@ These are individual-run observations from host runs. Docker token usage was not
 ## Future Improvements
 
 - Evaluate token pacing and request management.
-- Validate live JSearch and standalone CV analysis.
+- Verify retrieval of usable JSearch listings and investigate intermittent CV analysis synthesis failures.
 - Measure a completed combined multi-service execution.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
